@@ -1,0 +1,58 @@
+services:
+
+  # ── 1. Ollama AI server ──────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: testforge-ollama
+    volumes:
+      - ollama_data:/root/.ollama      # models persist here — never re-downloaded
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:11434/api/tags || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # ── 2. Model downloader (runs once, then exits) ──────────────────────────────
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: testforge-models
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: /bin/sh
+    command: >
+      -c "
+        echo '>>> Checking models...' &&
+        ollama pull codellama &&
+        ollama pull llama3.2:3b &&
+        echo '>>> All models ready!'
+      "
+    restart: "no"                      # only runs on first docker compose up
+
+  # ── 3. AutoCodeGen web app ───────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: testforge-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL_FAST=llama3.2:3b
+      - OLLAMA_MODEL_ACCURATE=codellama
+    restart: unless-stopped
+
+# ── Persistent volume for AI models ─────────────────────────────────────────
+volumes:
+  ollama_data:
+    name: testforge-ollama-models

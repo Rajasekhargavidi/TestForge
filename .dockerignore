@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.env.local
+*.log
+README.md
+setup.ps1
+start.ps1
+AutoCodeGen-share.zip
