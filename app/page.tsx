@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Zap, Loader2, AlertCircle, CheckCircle2, Sparkles } from "lucide-react";
+import { Zap, Loader2, AlertCircle, CheckCircle2, Sparkles, FlaskConical, Bot, Eye } from "lucide-react";
+import Link from "next/link";
 import StepCard from "@/components/StepCard";
 import AppTypeSelector from "@/components/AppTypeSelector";
 import FrameworkSelector from "@/components/FrameworkSelector";
@@ -79,9 +80,30 @@ export default function Home() {
               <p className="text-xs text-slate-500">AI-powered test automation</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs text-slate-400" style={{ border: "1px solid var(--border-subtle)" }}>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Ollama running locally
+          <div className="flex items-center gap-3">
+            <Link
+              href="/sandbox"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium text-violet-300 hover:text-violet-100 transition-colors"
+              style={{ background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.3)" }}
+            >
+              <FlaskConical size={13} /> Sandbox
+            </Link>
+            <Link href="/agent"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium text-teal-300 hover:text-teal-100 transition-colors"
+              style={{ background: "rgba(20,184,166,0.1)", border: "1px solid rgba(20,184,166,0.3)" }}
+            >
+              <Bot size={13} /> Agent
+            </Link>
+            <Link href="/visual"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium text-amber-300 hover:text-amber-100 transition-colors"
+              style={{ background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.3)" }}
+            >
+              <Eye size={13} /> Visual
+            </Link>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs text-slate-400" style={{ border: "1px solid var(--border-subtle)" }}>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Ollama running locally
+            </div>
           </div>
         </div>
       </header>

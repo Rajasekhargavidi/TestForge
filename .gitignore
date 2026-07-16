@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# visual testing baselines & run artifacts
+/visual-data
+
 # next.js
 /.next/
 /out/
