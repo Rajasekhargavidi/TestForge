@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TestForge
 
-## Getting Started
+A Next.js application repository for a test-engineering product. The current package configuration includes the Anthropic SDK and libraries for working with PDF, Word, Excel, syntax-highlighted code, and image-difference data.
 
-First, run the development server:
+This README documents the verified project stack and local development workflow without assuming unverified product behavior.
+
+## Technology stack
+
+- **Application:** Next.js 16, React 19, TypeScript
+- **AI SDK:** Anthropic SDK
+- **Document handling:** `mammoth`, `word-extractor`, `pdf-parse`, `xlsx`
+- **Image comparison utilities:** `pixelmatch`, `pngjs`
+- **UI utilities:** Lucide React, React Syntax Highlighter
+- **Styling/build tooling:** Tailwind CSS 4, ESLint 9
+
+## Getting started
+
+### Requirements
+
+- Node.js version compatible with the installed Next.js release
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Configure environment
+
+If using Anthropic-backed functionality, configure the required API key in a local environment file. Never commit API keys or other secrets.
+
+```bash
+# .env.local (example key name; confirm the application's code for the exact variable)
+ANTHROPIC_API_KEY=your_key_here
+```
+
+### Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm start` | Start the production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Build overview
 
-To learn more about Next.js, take a look at the following resources:
+```mermaid
+flowchart TD
+  A[Next.js UI] --> B[Application logic]
+  B --> C[Anthropic SDK integration]
+  B --> D[Document parsing libraries]
+  B --> E[Spreadsheet parsing]
+  B --> F[Image comparison utilities]
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The diagram reflects installed dependencies, not a guarantee that every integration is currently wired into a user-facing workflow.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Before contributing
 
-## Deploy on Vercel
+1. Install dependencies.
+2. Run `npm run lint`.
+3. Run `npm run build`.
+4. Keep API keys and user documents out of source control.
+5. Add tests and usage examples for new workflows.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Maintainer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Rajasekhar Gavidi](https://github.com/Rajasekhargavidi) · [LinkedIn](https://www.linkedin.com/in/rajasekhargavidi) · [Portfolio](https://rajasekhar-portfolio-pink.vercel.app/)
